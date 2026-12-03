@@ -52,32 +52,34 @@
 .tm-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
 .tm-title { margin: 0; font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
 .tm-sub { margin: 4px 0 0; font-size: 13px; color: var(--tm-muted); }
-.tm-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; }
+.tm-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 16px; }
 .tm-tile { padding: 14px 16px; border-radius: 16px; background: var(--tm-soft); }
 .tm-tile-label { display: block; font-size: 12px; color: var(--tm-muted); }
 .tm-tile-value { display: block; margin-top: 4px; font-size: 26px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .tm-tile-value small { font-size: 14px; font-weight: 500; color: var(--tm-muted); margin-left: 2px; }
 .tm-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: stretch; }
 .tm-people { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; border: 1px solid var(--tm-line); border-radius: 22px; overflow: hidden; background: #fff; }
-.tm-person { display: grid; grid-template-columns: 40px minmax(0, 1fr) 156px; gap: 12px; align-items: center; width: 100%; margin: 0; padding: 12px 16px; border: 0; border-bottom: 1px solid var(--tm-line); background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; transition: background .2s ease; }
+.tm-person { display: grid; grid-template-columns: 36px minmax(0, 1fr) 120px; gap: 12px; align-items: center; width: 100%; margin: 0; padding: 14px 18px; border: 0; border-bottom: 1px solid var(--tm-line); background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; transition: background .2s ease; }
+.tm-people li { flex: 1 1 auto; display: flex; }
+.tm-people li .tm-person { height: 100%; }
 .tm-people li:last-child .tm-person { border-bottom: 0; }
 .tm-person:hover { background: var(--tm-soft); }
 .tm-person[aria-pressed="true"] { background: #eef3fd; }
 .tm-person:focus-visible { outline: 2px solid var(--tm-blue); outline-offset: -2px; }
-.tm-av { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; color: #fff; font-size: 14px; font-weight: 600; }
+.tm-av { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; color: #fff; font-size: 13px; font-weight: 600; }
 .tm-name { display: block; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
 .tm-role { display: block; margin-top: 1px; font-size: 12.5px; color: var(--tm-muted); }
 .tm-gap { display: block; margin-top: 3px; font-size: 12.5px; color: var(--tm-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tm-gap b { color: var(--tm-ink); font-weight: 600; }
 .tm-score { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
 .tm-score-top { display: flex; align-items: center; gap: 8px; }
-.tm-score-num { white-space: nowrap; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tm-score-num { white-space: nowrap; font-size: 13px; font-weight: 600; color: var(--tm-muted); font-variant-numeric: tabular-nums; }
 .tm-pill { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
 .tm-pill.ok { background: #e3f3e8; color: #1f6e3b; }
 .tm-pill.warn { background: #fbf0d9; color: #8a5a0e; }
 .tm-pill.crit { background: #fbe4e3; color: #a51f22; }
 .tm-pill.none { background: #eef0f2; color: var(--tm-muted); }
-.tm-bar { width: 156px; height: 6px; border-radius: 3px; background: #e9ebee; overflow: hidden; }
+.tm-bar { width: 120px; height: 6px; border-radius: 3px; background: #e9ebee; overflow: hidden; }
 .tm-bar i { display: block; height: 100%; border-radius: 3px; }
 .tm-radar { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px 16px; border: 1px solid var(--tm-line); border-radius: 22px; background: #fff; min-width: 0; }
 .tm-radar-head { display: flex; flex-direction: column; gap: 10px; }
@@ -87,7 +89,7 @@
 .tm-filter button:hover { border-color: #c9cdd2; }
 .tm-filter button[aria-pressed="true"] { background: var(--tm-ink); border-color: var(--tm-ink); color: #fff; }
 .tm-filter button:focus-visible { outline: 2px solid var(--tm-blue); outline-offset: 2px; }
-.tm-canvas { position: relative; height: 340px; }
+.tm-canvas { position: relative; height: 360px; }
 .tm-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 12.5px; color: var(--tm-muted); }
 .tm-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .tm-key { width: 18px; height: 0; border-top: 3px solid var(--tm-blue); }
@@ -101,7 +103,7 @@
   <div class="tm-head">
     <div>
       <h2 class="tm-title" id="tm-title">My team</h2>
-      <p class="tm-sub">6 direct reports &middot; skill targets for each role, from Elevate and Learn &middot; 3 Dec 2026</p>
+      <p class="tm-sub">6 people &middot; skill targets for their roles</p>
     </div>
   </div>
   <div class="tm-tiles" id="tm-tiles"></div>
@@ -109,12 +111,11 @@
     <ul class="tm-people" id="tm-people" aria-label="Team members"></ul>
     <div class="tm-radar">
       <div class="tm-radar-head">
-        <h3 class="tm-radar-title" id="tm-radar-title">Team skills against role targets</h3>
+        <h3 class="tm-radar-title" id="tm-radar-title">Team skills</h3>
         <div class="tm-filter" id="tm-filter" role="group" aria-label="Show skills for"></div>
       </div>
       <div class="tm-canvas"><canvas id="tm-chart" role="img" aria-label="Radar chart of current skill levels against target levels"></canvas></div>
-      <div class="tm-legend"><span><i class="tm-key"></i>Current level</span><span><i class="tm-key tgt"></i>Target for the role</span><span>Scale: 1 Novice to 5 Expert, 0 = not assessed</span></div>
-      <p class="tm-caption" id="tm-caption"></p>
+      <div class="tm-legend"><span><i class="tm-key"></i>Current level</span><span><i class="tm-key tgt"></i>Target for the role</span></div>
     </div>
   </div>
 </section>
@@ -172,10 +173,9 @@
     p.kpis.forEach(function (k) { have += Math.min(k[1], k[2]); need += k[2]; });
   });
   var tiles = [
-    ["Skill targets met", met, " of " + total],
-    ["Team closeness to targets", Math.round(100 * have / need), "%"],
-    ["Target skills not yet assessed", na, ""],
-    ["People with role targets", withT, " of " + TEAM.length]
+    ["Targets met", met, " of " + total],
+    ["Closeness to targets", Math.round(100 * have / need), "%"],
+    ["Not yet assessed", na, " skills"]
   ];
   var tilesEl = document.getElementById("tm-tiles");
   tiles.forEach(function (t) {
@@ -194,13 +194,14 @@
     var g = el("span", "tm-gap");
     if (s.gap) { g.appendChild(document.createTextNode("Biggest gap: ")); g.appendChild(el("b", null, s.gap.skill)); g.appendChild(document.createTextNode(" (" + LEVELS[s.gap.cur] + " → " + LEVELS[s.gap.tgt] + ")")); }
     else g.textContent = "No skill targets set for this role";
-    mid.appendChild(g); b.appendChild(mid);
+    b.title = s.gap ? "Biggest gap: " + s.gap.skill + " (" + LEVELS[s.gap.cur] + " to " + LEVELS[s.gap.tgt] + ")" : "No skill targets for this role";
+    b.appendChild(mid);
     var sc = el("span", "tm-score"), top = el("span", "tm-score-top");
-    top.appendChild(el("span", "tm-score-num", s.total ? s.met + " of " + s.total + " met" : "–"));
-    top.appendChild(el("span", "tm-pill " + st[0], st[1])); sc.appendChild(top);
+    top.appendChild(el("span", "tm-score-num", s.total ? s.met + "/" + s.total + " met" : "No targets"));
+    sc.appendChild(top);
     var bar = el("span", "tm-bar"), fill = el("i");
     fill.style.width = (s.total ? Math.round(100 * s.close) : 0) + "%";
-    fill.style.background = st[0] === "ok" ? "var(--tm-ok)" : st[0] === "warn" ? "var(--tm-warn)" : "var(--tm-crit)";
+    fill.style.background = p.color;
     bar.appendChild(fill); sc.appendChild(bar);
     b.appendChild(sc);
     b.setAttribute("aria-label", p.name + ", " + p.role + ". " + (s.total ? s.met + " of " + s.total + " skill targets met. " : "No skill targets. ") + "Show in chart");
@@ -255,16 +256,16 @@
   function select(id) {
     Object.keys(filterBtns).forEach(function (k) { filterBtns[k].setAttribute("aria-pressed", String(k === id)); });
     Object.keys(personBtns).forEach(function (k) { personBtns[k].setAttribute("aria-pressed", String(k === id)); });
-    var title = document.getElementById("tm-radar-title"), cap = document.getElementById("tm-caption");
+    var title = document.getElementById("tm-radar-title"), cap = { set textContent(v) {} };
     if (id === "team") {
-      title.textContent = "Team skills against role targets";
+      title.textContent = "Team skills";
       draw(TD.labels, TD.cur, TD.tgt, "#2f6bdf");
       var behind = TD.labels.map(function (l, i) { return { l: l, d: TD.tgt[i] - TD.cur[i] }; }).sort(function (a, b) { return b.d - a.d; }).slice(0, 3);
       cap.textContent = "Average across the people who have each skill as a role target. Furthest behind: " + behind.map(function (b) { return b.l; }).join(", ") + ".";
       return;
     }
     var p = TEAM.filter(function (x) { return x.id === id; })[0];
-    title.textContent = p.name + " against role targets";
+    title.textContent = p.name;
     if (!p.kpis.length) {
       draw(p.improve.map(function (k) { return k[0]; }), p.improve.map(function (k) { return k[1]; }), null, p.color);
       cap.textContent = p.name.split(" ")[0] + "’s role has no skill targets yet, so this shows the skills he wants to improve and where he is today.";
